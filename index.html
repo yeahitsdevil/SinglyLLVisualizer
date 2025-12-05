@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked List Visualizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #334155;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .control-panel {
+            flex: 1;
+            min-width: 300px;
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .visualization {
+            flex: 2;
+            min-width: 400px;
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #60a5fa;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.3rem;
+        }
+        
+        .operation-group {
+            margin-bottom: 25px;
+        }
+        
+        .group-title {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        input, select {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background-color: #334155;
+            color: #f1f5f9;
+            font-size: 1rem;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #475569;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #334155;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #dc2626;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+        
+        .linked-list-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            position: relative;
+        }
+        
+        .empty-list {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .node {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            position: relative;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .data-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .pointer-box {
+            width: 80px;
+            height: 80px;
+            background-color: #475569;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #cbd5e1;
+            font-size: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .node-connector {
+            width: 40px;
+            height: 4px;
+            background-color: #60a5fa;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .node-head {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .node-null {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+        
+        .nodes-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .operation-status {
+            background-color: rgba(30, 41, 59, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .status-title {
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 5px;
+        }
+        
+        .status-details {
+            color: #cbd5e1;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+        
+        .code-preview {
+            background-color: #0f172a;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid #334155;
+        }
+        
+        .code-preview-title {
+            color: #60a5fa;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .code-snippet {
+            background-color: #1e293b;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: monospace;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .highlight {
+            background-color: rgba(59, 130, 246, 0.2);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+        }
+        
+        @media (max-width: 900px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .control-panel, .visualization {
+                min-width: 100%;
+            }
+        }
+        
+        .node-highlight {
+            animation: highlightNode 1.5s ease;
+        }
+        
+        @keyframes highlightNode {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3); }
+            50% { transform: scale(1.1); box-shadow: 0 5px 25px rgba(59, 130, 246, 0.7); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-project-diagram"></i> Linked List Visualizer</h1>
+            <p class="subtitle">Interactive visualization of singly linked list operations. Simulate insertions, deletions, and see real-time updates to the data structure.</p>
+        </header>
+        
+        <div class="content">
+            <div class="control-panel">
+                <h2 class="section-title"><i class="fas fa-sliders-h"></i> Control Panel</h2>
+                
+                <div class="operation-group">
+                    <h3 class="group-title"><i class="fas fa-plus-circle"></i> Insert Operations</h3>
+                    <div class="input-group">
+                        <input type="number" id="insertValue" placeholder="Enter value" min="1" max="999">
+                        <button class="btn btn-primary" id="insertAtBeginningBtn">
+                            <i class="fas fa-level-up-alt"></i> Insert at Beginning
+                        </button>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="insertEndValue" placeholder="Enter value" min="1" max="999">
+                        <button class="btn btn-primary" id="insertAtEndBtn">
+                            <i class="fas fa-level-down-alt"></i> Insert at End
+                        </button>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="insertPosValue" placeholder="Enter value" min="1" max="999">
+                        <input type="number" id="insertPos" placeholder="Position" min="1">
+                        <button class="btn btn-primary" id="insertAtPosBtn">
+                            <i class="fas fa-map-marker-alt"></i> Insert at Position
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="operation-group">
+                    <h3 class="group-title"><i class="fas fa-minus-circle"></i> Delete Operations</h3>
+                    <div class="input-group">
+                        <button class="btn btn-danger" id="deleteBeginningBtn">
+                            <i class="fas fa-angle-double-left"></i> Delete at Beginning
+                        </button>
+                        <button class="btn btn-danger" id="deleteEndBtn">
+                            <i class="fas fa-angle-double-right"></i> Delete at End
+                        </button>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="deletePos" placeholder="Position" min="1">
+                        <button class="btn btn-danger" id="deleteAtPosBtn">
+                            <i class="fas fa-trash-alt"></i> Delete at Position
+                        </button>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="deleteValue" placeholder="Enter value" min="1" max="999">
+                        <button class="btn btn-danger" id="deleteByValueBtn">
+                            <i class="fas fa-search-minus"></i> Delete by Value
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="operation-group">
+                    <h3 class="group-title"><i class="fas fa-cog"></i> Utility</h3>
+                    <div class="input-group">
+                        <button class="btn btn-secondary" id="generateRandomBtn">
+                            <i class="fas fa-random"></i> Generate Random List
+                        </button>
+                        <button class="btn btn-secondary" id="clearListBtn">
+                            <i class="fas fa-broom"></i> Clear List
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="operation-status">
+                    <div class="status-title">Current Operation:</div>
+                    <div class="status-details" id="statusDetails">Ready. Use controls to perform operations.</div>
+                </div>
+            </div>
+            
+            <div class="visualization">
+                <h2 class="section-title"><i class="fas fa-eye"></i> Linked List Visualization</h2>
+                
+                <div class="linked-list-container" id="linkedListContainer">
+                    <div class="empty-list" id="emptyListMessage">
+                        <i class="fas fa-list-alt" style="font-size: 3rem; margin-bottom: 15px; display: block; color: #475569;"></i>
+                        Linked List is Empty<br>
+                        <span style="font-size: 0.9rem; color: #64748b;">Add nodes using the control panel</span>
+                    </div>
+                    <div class="nodes-row" id="nodesRow"></div>
+                </div>
+                
+                <div class="code-preview">
+                    <div class="code-preview-title"><i class="fas fa-code"></i> Current Operation Code</div>
+                    <div class="code-snippet" id="codeSnippet">
+                        // Code snippet will appear here based on selected operation
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Linked List Visualizer | Simulating operations from C code in real-time | Made with <i class="fas fa-heart" style="color: #ef4444;"></i></p>
+        </footer>
+    </div>
+
+    <script>
+        // Linked list implementation for visualization
+        class LinkedListNode {
+            constructor(data) {
+                this.data = data;
+                this.next = null;
+            }
+        }
+
+        class LinkedListVisualizer {
+            constructor() {
+                this.head = null;
+                this.statusElement = document.getElementById('statusDetails');
+                this.codeSnippetElement = document.getElementById('codeSnippet');
+                this.nodesRowElement = document.getElementById('nodesRow');
+                this.emptyListMessage = document.getElementById('emptyListMessage');
+                this.initEventListeners();
+                this.updateVisualization();
+            }
+            
+            initEventListeners() {
+                // Insert operations
+                document.getElementById('insertAtBeginningBtn').addEventListener('click', () => {
+                    const value = document.getElementById('insertValue').value;
+                    if (value) {
+                        this.insertAtBeginning(parseInt(value));
+                        document.getElementById('insertValue').value = '';
+                    }
+                });
+                
+                document.getElementById('insertAtEndBtn').addEventListener('click', () => {
+                    const value = document.getElementById('insertEndValue').value;
+                    if (value) {
+                        this.insertAtEnd(parseInt(value));
+                        document.getElementById('insertEndValue').value = '';
+                    }
+                });
+                
+                document.getElementById('insertAtPosBtn').addEventListener('click', () => {
+                    const value = document.getElementById('insertPosValue').value;
+                    const pos = document.getElementById('insertPos').value;
+                    if (value && pos) {
+                        this.insertAtPosition(parseInt(value), parseInt(pos));
+                        document.getElementById('insertPosValue').value = '';
+                        document.getElementById('insertPos').value = '';
+                    }
+                });
+                
+                // Delete operations
+                document.getElementById('deleteBeginningBtn').addEventListener('click', () => {
+                    this.deleteAtBeginning();
+                });
+                
+                document.getElementById('deleteEndBtn').addEventListener('click', () => {
+                    this.deleteAtEnd();
+                });
+                
+                document.getElementById('deleteAtPosBtn').addEventListener('click', () => {
+                    const pos = document.getElementById('deletePos').value;
+                    if (pos) {
+                        this.deleteAtPosition(parseInt(pos));
+                        document.getElementById('deletePos').value = '';
+                    }
+                });
+                
+                document.getElementById('deleteByValueBtn').addEventListener('click', () => {
+                    const value = document.getElementById('deleteValue').value;
+                    if (value) {
+                        this.deleteByValue(parseInt(value));
+                        document.getElementById('deleteValue').value = '';
+                    }
+                });
+                
+                // Utility operations
+                document.getElementById('generateRandomBtn').addEventListener('click', () => {
+                    this.generateRandomList();
+                });
+                
+                document.getElementById('clearListBtn').addEventListener('click', () => {
+                    this.clearList();
+                });
+            }
+            
+            // Insert at beginning
+            insertAtBeginning(value) {
+                const newNode = new LinkedListNode(value);
+                
+                this.setStatus(`Inserting node with value ${value} at the beginning of the list`);
+                this.showCodeSnippet(`
+                    void insertAtBeginning(int value) {
+                        struct node *newNode = (struct node*)malloc(sizeof(struct node));
+                        newNode->data = value;
+                        <span class="highlight">newNode->next = head;</span>
+                        <span class="highlight">head = newNode;</span>
+                    }
+                `);
+                
+                // Visualize the process
+                setTimeout(() => {
+                    newNode.next = this.head;
+                    this.head = newNode;
+                    this.updateVisualization();
+                    this.highlightNode(value);
+                }, 500);
+            }
+            
+            // Insert at end
+            insertAtEnd(value) {
+                const newNode = new LinkedListNode(value);
+                
+                this.setStatus(`Inserting node with value ${value} at the end of the list`);
+                this.showCodeSnippet(`
+                    void insertAtEnd(int value) {
+                        struct node *newNode = (struct node*)malloc(sizeof(struct node));
+                        newNode->data = value;
+                        newNode->next = NULL;
+                        
+                        if(head == NULL) {
+                            head = newNode;
+                            return;
+                        }
+                        
+                        struct node *temp = head;
+                        <span class="highlight">while(temp->next != NULL) {
+                            temp = temp->next;
+                        }</span>
+                        <span class="highlight">temp->next = newNode;</span>
+                    }
+                `);
+                
+                if (this.head === null) {
+                    setTimeout(() => {
+                        this.head = newNode;
+                        this.updateVisualization();
+                        this.highlightNode(value);
+                    }, 500);
+                } else {
+                    // Visualize traversal to the end
+                    setTimeout(() => {
+                        let current = this.head;
+                        while (current.next !== null) {
+                            current = current.next;
+                        }
+                        current.next = newNode;
+                        this.updateVisualization();
+                        this.highlightNode(value);
+                    }, 800);
+                }
+            }
+            
+            // Insert at position
+            insertAtPosition(value, pos) {
+                if (pos < 1) {
+                    this.setStatus(`Invalid position: ${pos}. Position must be >= 1`);
+                    return;
+                }
+                
+                this.setStatus(`Inserting node with value ${value} at position ${pos}`);
+                this.showCodeSnippet(`
+                    void insertAtPosition(int value, int pos) {
+                        struct node *newNode = (struct node*)malloc(sizeof(struct node));
+                        newNode->data = value;
+                        
+                        if(pos == 1) {
+                            newNode->next = head;
+                            head = newNode;
+                            return;
+                        }
+                        
+                        struct node *temp = head;
+                        <span class="highlight">for(int i = 1; i < pos - 1 && temp != NULL; i++) {
+                            temp = temp->next;
+                        }</span>
+                        
+                        if(temp == NULL) {
+                            printf("Invalid position!\\n");
+                            return;
+                        }
+                        
+                        <span class="highlight">newNode->next = temp->next;
+                        temp->next = newNode;</span>
+                    }
+                `);
+                
+                if (pos === 1) {
+                    this.insertAtBeginning(value);
+                    return;
+                }
+                
+                setTimeout(() => {
+                    let current = this.head;
+                    let index = 1;
+                    
+                    // Find the node before the position
+                    while (current !== null && index < pos - 1) {
+                        current = current.next;
+                        index++;
+                    }
+                    
+                    if (current === null) {
+                        this.setStatus(`Invalid position: ${pos}. List has only ${index} nodes.`);
+                        return;
+                    }
+                    
+                    const newNode = new LinkedListNode(value);
+                    newNode.next = current.next;
+                    current.next = newNode;
+                    
+                    this.updateVisualization();
+                    this.highlightNode(value);
+                }, 800);
+            }
+            
+            // Delete at beginning
+            deleteAtBeginning() {
+                if (this.head === null) {
+                    this.setStatus("List is empty! Cannot delete from beginning.");
+                    return;
+                }
+                
+                const deletedValue = this.head.data;
+                this.setStatus(`Deleting node at the beginning (value: ${deletedValue})`);
+                this.showCodeSnippet(`
+                    void deleteAtBeginning() {
+                        if(head == NULL) {
+                            printf("List is empty!\\n");
+                            return;
+                        }
+                        
+                        <span class="highlight">struct node *temp = head;
+                        head = head->next;
+                        free(temp);</span>
+                    }
+                `);
+                
+                setTimeout(() => {
+                    this.head = this.head.next;
+                    this.updateVisualization();
+                }, 500);
+            }
+            
+            // Delete at end
+            deleteAtEnd() {
+                if (this.head === null) {
+                    this.setStatus("List is empty! Cannot delete from end.");
+                    return;
+                }
+                
+                this.setStatus("Deleting node at the end of the list");
+                this.showCodeSnippet(`
+                    void deleteAtEnd() {
+                        if(head == NULL) {
+                            printf("List is empty!\\n");
+                            return;
+                        }
+                        
+                        struct node *temp = head;
+                        
+                        if(temp->next == NULL) {
+                            head = NULL;
+                            free(temp);
+                            return;
+                        }
+                        
+                        struct node *prev = NULL;
+                        <span class="highlight">while(temp->next != NULL) {
+                            prev = temp;
+                            temp = temp->next;
+                        }</span>
+                        
+                        <span class="highlight">prev->next = NULL;
+                        free(temp);</span>
+                    }
+                `);
+                
+                setTimeout(() => {
+                    if (this.head.next === null) {
+                        this.head = null;
+                    } else {
+                        let current = this.head;
+                        while (current.next.next !== null) {
+                            current = current.next;
+                        }
+                        current.next = null;
+                    }
+                    this.updateVisualization();
+                }, 800);
+            }
+            
+            // Delete at position
+            deleteAtPosition(pos) {
+                if (this.head === null) {
+                    this.setStatus("List is empty! Cannot delete.");
+                    return;
+                }
+                
+                if (pos < 1) {
+                    this.setStatus(`Invalid position: ${pos}. Position must be >= 1`);
+                    return;
+                }
+                
+                this.setStatus(`Deleting node at position ${pos}`);
+                this.showCodeSnippet(`
+                    void deleteAtPosition(int pos) {
+                        if(head == NULL) {
+                            printf("List is empty!\\n");
+                            return;
+                        }
+                        
+                        struct node *temp = head;
+                        
+                        if(pos == 1) {
+                            head = temp->next;
+                            free(temp);
+                            return;
+                        }
+                        
+                        struct node *prev = NULL;
+                        <span class="highlight">for(int i = 1; i < pos && temp != NULL; i++) {
+                            prev = temp;
+                            temp = temp->next;
+                        }</span>
+                        
+                        if(temp == NULL) {
+                            printf("Invalid position!\\n");
+                            return;
+                        }
+                        
+                        <span class="highlight">prev->next = temp->next;
+                        free(temp);</span>
+                    }
+                `);
+                
+                if (pos === 1) {
+                    this.deleteAtBeginning();
+                    return;
+                }
+                
+                setTimeout(() => {
+                    let current = this.head;
+                    let prev = null;
+                    let index = 1;
+                    
+                    while (current !== null && index < pos) {
+                        prev = current;
+                        current = current.next;
+                        index++;
+                    }
+                    
+                    if (current === null) {
+                        this.setStatus(`Invalid position: ${pos}. List has only ${index-1} nodes.`);
+                        return;
+                    }
+                    
+                    prev.next = current.next;
+                    this.updateVisualization();
+                }, 800);
+            }
+            
+            // Delete by value
+            deleteByValue(value) {
+                if (this.head === null) {
+                    this.setStatus("List is empty! Cannot delete.");
+                    return;
+                }
+                
+                this.setStatus(`Deleting node with value ${value}`);
+                this.showCodeSnippet(`
+                    void deleteByValue(int value) {
+                        struct node *temp = head, *prev = NULL;
+                        
+                        if(temp != NULL && temp->data == value) {
+                            head = temp->next;
+                            free(temp);
+                            return;
+                        }
+                        
+                        <span class="highlight">while(temp != NULL && temp->data != value) {
+                            prev = temp;
+                            temp = temp->next;
+                        }</span>
+                        
+                        if(temp == NULL) {
+                            printf("Value not found!\\n");
+                            return;
+                        }
+                        
+                        <span class="highlight">prev->next = temp->next;
+                        free(temp);</span>
+                    }
+                `);
+                
+                setTimeout(() => {
+                    // If head node itself holds the value
+                    if (this.head !== null && this.head.data === value) {
+                        this.head = this.head.next;
+                        this.updateVisualization();
+                        return;
+                    }
+                    
+                    let current = this.head;
+                    let prev = null;
+                    
+                    while (current !== null && current.data !== value) {
+                        prev = current;
+                        current = current.next;
+                    }
+                    
+                    if (current === null) {
+                        this.setStatus(`Value ${value} not found in the list.`);
+                        return;
+                    }
+                    
+                    prev.next = current.next;
+                    this.updateVisualization();
+                }, 800);
+            }
+            
+            // Generate random list
+            generateRandomList() {
+                this.setStatus("Generating a random linked list");
+                
+                // Clear existing list
+                this.head = null;
+                
+                // Generate 5-8 random nodes
+                const nodeCount = Math.floor(Math.random() * 4) + 5;
+                const values = [];
+                
+                for (let i = 0; i < nodeCount; i++) {
+                    values.push(Math.floor(Math.random() * 90) + 10);
+                }
+                
+                // Add nodes with delay for visualization
+                let delay = 0;
+                values.forEach((value, index) => {
+                    setTimeout(() => {
+                        this.insertAtEnd(value);
+                        if (index === values.length - 1) {
+                            this.setStatus(`Generated random list with ${nodeCount} nodes`);
+                        }
+                    }, delay);
+                    delay += 600;
+                });
+            }
+            
+            // Clear the list
+            clearList() {
+                this.setStatus("Clearing the entire linked list");
+                this.showCodeSnippet(`
+                    // To clear the entire list:
+                    struct node *current = head;
+                    struct node *next;
+                    
+                    while (current != NULL) {
+                        next = current->next;
+                        free(current);
+                        current = next;
+                    }
+                    
+                    head = NULL;
+                `);
+                
+                setTimeout(() => {
+                    this.head = null;
+                    this.updateVisualization();
+                }, 500);
+            }
+            
+            // Update visualization
+            updateVisualization() {
+                this.nodesRowElement.innerHTML = '';
+                
+                if (this.head === null) {
+                    this.emptyListMessage.style.display = 'block';
+                    return;
+                }
+                
+                this.emptyListMessage.style.display = 'none';
+                
+                let current = this.head;
+                let index = 0;
+                
+                while (current !== null) {
+                    const nodeElement = document.createElement('div');
+                    nodeElement.className = 'node';
+                    
+                    // Add head indicator for first node
+                    if (index === 0) {
+                        const headIndicator = document.createElement('div');
+                        headIndicator.className = 'node-head';
+                        headIndicator.textContent = 'head';
+                        nodeElement.appendChild(headIndicator);
+                    }
+                    
+                    const dataBox = document.createElement('div');
+                    dataBox.className = 'data-box';
+                    dataBox.id = `node-${current.data}`;
+                    dataBox.innerHTML = `<div>${current.data}</div><div style="font-size: 0.7rem; margin-top: 5px;">data</div>`;
+                    
+                    const pointerBox = document.createElement('div');
+                    pointerBox.className = 'pointer-box';
+                    pointerBox.innerHTML = '<i class="fas fa-arrow-right"></i>';
+                    
+                    nodeElement.appendChild(dataBox);
+                    
+                    // Only add pointer and connector if not the last node
+                    if (current.next !== null) {
+                        const connector = document.createElement('div');
+                        connector.className = 'node-connector';
+                        nodeElement.appendChild(connector);
+                        nodeElement.appendChild(pointerBox);
+                    } else {
+                        // Last node - show NULL
+                        const nullIndicator = document.createElement('span');
+                        nullIndicator.className = 'node-null';
+                        nullIndicator.textContent = 'NULL';
+                        nodeElement.appendChild(nullIndicator);
+                    }
+                    
+                    this.nodesRowElement.appendChild(nodeElement);
+                    
+                    current = current.next;
+                    index++;
+                }
+            }
+            
+            // Highlight a specific node
+            highlightNode(value) {
+                const nodeElement = document.getElementById(`node-${value}`);
+                if (nodeElement) {
+                    nodeElement.classList.add('node-highlight');
+                    setTimeout(() => {
+                        nodeElement.classList.remove('node-highlight');
+                    }, 1500);
+                }
+            }
+            
+            // Set status message
+            setStatus(message) {
+                this.statusElement.textContent = message;
+            }
+            
+            // Show code snippet
+            showCodeSnippet(code) {
+                this.codeSnippetElement.innerHTML = code;
+            }
+        }
+
+        // Initialize the visualizer when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const visualizer = new LinkedListVisualizer();
+            
+            // Generate a sample list on load
+            setTimeout(() => {
+                visualizer.generateRandomList();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
